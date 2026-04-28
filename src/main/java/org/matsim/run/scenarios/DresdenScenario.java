@@ -96,6 +96,8 @@ public class DresdenScenario extends MATSimApplication {
 	@Override
 	protected Config prepareConfig(Config config) {
 
+		config.controller().setLastIteration(0);
+
 		// Add all activity types with time bins
 		SnzActivities.addScoringParams(config);
 
@@ -235,7 +237,7 @@ public class DresdenScenario extends MATSimApplication {
 		//analyse PersonMoneyEvents
 		controler.addOverridingModule(new PersonMoneyEventsAnalysisModule());
 
-		controler.addOverridingModule(new SimWrapperModule());
+		//controler.addOverridingModule(new SimWrapperModule());
 
 		controler.addOverridingModule(new AbstractModule() {
 			@Override
